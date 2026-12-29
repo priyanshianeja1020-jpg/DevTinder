@@ -4,6 +4,10 @@ app.post("/user",(req,res)=>{
     res.send("post successfully");
 })
 app.get("/user",(req,res)=>{
+    console.log(req.query);//http://localhost:2010/user?userid=101&password=testing,to read thhe query parameters 
+    //app.get("/user/:userid",(req,res)=>{
+    // console.log(req.params);   //http://localhost:2010/user/107 
+    // }) for params(dynamic routing)
     res.send({firstname:'priyanshi',lastname:'aneja'});
 })
 app.delete("/user",(req,res)=>{
