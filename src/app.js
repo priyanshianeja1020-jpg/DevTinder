@@ -1,13 +1,13 @@
 const express=require("express");
 const app=express();
-app.use("/home",(req, res) => {
-    res.send("hello home");
+app.post("/user",(req,res)=>{
+    res.send("post successfully");
 })
-app.use("/test",(req, res) => {
-    res.send("hello ");
+app.get("/user",(req,res)=>{
+    res.send({firstname:'priyanshi',lastname:'aneja'});
 })
-app.use((req,res)=>{
-    res.send("hello world");
+app.delete("/user",(req,res)=>{
+    res.send("deleted successfully");
 })
 
 app.listen(2010,()=>{
