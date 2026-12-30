@@ -1,6 +1,8 @@
 const express=require("express");
 const app=express();
-/*app.post("/user",(req,res)=>{
+
+/*ROUTING ,GET POST DELETE REQUESTS
+app.post("/user",(req,res)=>{
     res.send("post successfully");
 })
 app.get("/user",(req,res)=>{
@@ -14,18 +16,39 @@ app.delete("/user",(req,res)=>{
     res.send("deleted successfully");
 })*/
 
+/*MULTIPLE ROUTES[can also make array of different routes and pass it as second parameter in app.use()]
 app.use("/user",(req,res,next)=>{
     console.log("first route");
     next();
 },(req,res,next)=>{
-    console.log("second route");
+    console.log("second route");    //these functions inside app.use() are called middleware functions or middleware 
     next();
 },
 (req,res,next)=>{
     console.log("third route");
-    res.send("routing");
+    res.send("routing");          //the function that actually sends the response is called route handler
 }
-)
+)*/
+
+/*MIDDLEWARES AND AUTHENTICATION
+app.use("/user",(req,res,next)=>{
+    console.log("admin auth is getting checked");   //can also create a separate file for middleware and import it here
+    const token="xyz";
+    const isAuthorized= token==="xyz";
+    if(isAuthorized){
+        next();
+    }
+    else{
+        res.status(401).send("not authorized");
+    }
+})
+app.get("/user/getalldata",(req,res)=>{
+    res.send("get all data");
+})
+app.get("/user/deletealldata",(req,res)=>{
+    res.send("delete all data");
+})*/
+
 
 app.listen(2010,()=>{
     console.log("server is running on port 2010");
