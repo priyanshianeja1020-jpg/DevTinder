@@ -1,6 +1,6 @@
 const express=require("express");
 const app=express();
-app.post("/user",(req,res)=>{
+/*app.post("/user",(req,res)=>{
     res.send("post successfully");
 })
 app.get("/user",(req,res)=>{
@@ -12,7 +12,20 @@ app.get("/user",(req,res)=>{
 })
 app.delete("/user",(req,res)=>{
     res.send("deleted successfully");
-})
+})*/
+
+app.use("/user",(req,res,next)=>{
+    console.log("first route");
+    next();
+},(req,res,next)=>{
+    console.log("second route");
+    next();
+},
+(req,res,next)=>{
+    console.log("third route");
+    res.send("routing");
+}
+)
 
 app.listen(2010,()=>{
     console.log("server is running on port 2010");
