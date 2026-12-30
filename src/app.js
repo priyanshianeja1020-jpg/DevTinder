@@ -49,6 +49,15 @@ app.get("/user/deletealldata",(req,res)=>{
     res.send("delete all data");
 })*/
 
+/*ERROR HANDLING
+app.get("/getalldata",(req,res)=>{
+    throw new Error("jihguh");       //here we will use try catch
+    res.send("data send");
+})
+app.use("/",(err,req,res,next)=>{    //this is error handling middleware, it should be defined after all the routes
+    console.log(err.message);
+    res.status(500).send("something went wrong");
+})*/
 
 app.listen(2010,()=>{
     console.log("server is running on port 2010");
